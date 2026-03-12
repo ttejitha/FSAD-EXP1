@@ -1,0 +1,32 @@
+package com.klef.fsad.exam;
+
+import org.hibernate.*;
+import org.hibernate.cfg.Configuration;
+
+public class ClientDemo {
+
+public static void main(String[] args) {
+
+SessionFactory sf = new Configuration().configure().buildSessionFactory();
+Session s = sf.openSession();
+
+s.beginTransaction();
+
+Inventory i = new Inventory();
+i.name = "Laptop";
+i.description = "Dell Laptop";
+i.status = "Available";
+
+s.save(i);
+
+Inventory d = s.get(Inventory.class,1);
+if(d != null)
+s.delete(d);
+
+s.getTransaction().commit();
+
+s.close();
+sf.close();
+
+}
+}
